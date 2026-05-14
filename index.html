@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agricoli — Dein KI-Mentor für die Oberstufe</title>
+<meta name="description" content="Agricoli ist eine integrierte Lern-Umgebung für die deutsche Oberstufe. Hefter, Lernplan, KI-Tutor — mit jeder Klausur klüger. Public Launch September 2026.">
+<meta name="theme-color" content="#F5F1EA">
+<meta property="og:title" content="Agricoli — Dein KI-Mentor für die Oberstufe">
+<meta property="og:description" content="Integrierte Lern-Umgebung für die deutsche Oberstufe. Hefter, Lernplan, KI-Tutor — mit jeder Klausur klüger. Public Launch September 2026.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agricoli.de">
+<meta property="og:locale" content="de_DE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ========================================
+   AGRICOLI — Coming Soon
+   Tokens 1:1 aus Klio-DS v2 (Light-Theme)
+   ======================================== */
+:root, [data-theme="light"] {
+  --bg: #F5F1EA;
+  --bg-card: #FBF8F2;
+  --bg-elev: #F0EBDF;
+  --ink: #1A1A1A;
+  --ink-soft: #5C5751;
+  --ink-mute: #9A938A;
+  --line: #E5DFD3;
+  --line-strong: #D8D0BF;
+  --accent: #7A4226;        /* Manuskript-Sepia */
+  --accent-soft: #F0E2CE;
+  --accent-ink: #FBF8F2;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subtile Papier-Textur per Gradient — sehr dezent */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(at 20% 0%, rgba(122, 66, 38, 0.025) 0%, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(122, 66, 38, 0.02) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+header, main, footer { position: relative; z-index: 1; }
+
+/* ----------------------------------------
+   HEADER
+   ---------------------------------------- */
+header {
+  padding: 28px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  user-select: none;
+}
+
+.wordmark .dot {
+  color: var(--accent);
+}
+
+.status-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* ----------------------------------------
+   MAIN
+   ---------------------------------------- */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 96px 40px 64px;
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7.5vw, 92px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 0 0 32px;
+  color: var(--ink);
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.hero .subhead {
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 560px;
+  margin: 0 0 56px;
+  font-weight: 400;
+}
+
+/* ----------------------------------------
+   SIGNUP
+   ---------------------------------------- */
+.signup {
+  max-width: 480px;
+}
+
+.signup-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.signup-form {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.signup-form input[type="email"] {
+  flex: 1;
+  padding: 14px 16px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  min-width: 0;
+}
+
+.signup-form input[type="email"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+.signup-form input[type="email"]::placeholder {
+  color: var(--ink-mute);
+}
+
+.signup-form button {
+  padding: 14px 22px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent-ink);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+  white-space: nowrap;
+  letter-spacing: -0.005em;
+}
+
+.signup-form button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.signup-form button:active {
+  transform: translateY(1px);
+}
+
+.signup-confirm {
+  display: none;
+  padding: 16px 18px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: 12px;
+  color: var(--accent);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.signup-confirm.visible {
+  display: block;
+}
+
+.signup-form.hidden {
+  display: none;
+}
+
+/* ----------------------------------------
+   META-LEISTE
+   ---------------------------------------- */
+.meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink-mute);
+  margin-top: 80px;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.meta span::before {
+  content: '·';
+  margin-right: 12px;
+  color: var(--line-strong);
+}
+
+.meta span:first-child::before {
+  display: none;
+}
+
+/* ----------------------------------------
+   FOOTER
+   ---------------------------------------- */
+footer {
+  padding: 28px 40px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-mute);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+footer .left {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+footer a {
+  color: var(--ink-mute);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+footer a:hover {
+  color: var(--ink);
+  border-color: var(--ink-mute);
+}
+
+/* ----------------------------------------
+   RESPONSIVE
+   ---------------------------------------- */
+@media (max-width: 640px) {
+  header { padding: 20px 24px; }
+  main { padding: 56px 24px 40px; }
+  .hero h1 { font-size: 44px; letter-spacing: -0.025em; }
+  .hero .subhead { font-size: 17px; margin-bottom: 40px; }
+  .signup-form { flex-direction: column; gap: 10px; }
+  .signup-form button { width: 100%; }
+  .meta { margin-top: 56px; gap: 20px; }
+  .meta span::before { display: none; }
+  footer { padding: 20px 24px; flex-direction: column; align-items: flex-start; gap: 12px; }
+  footer .left { flex-direction: column; gap: 6px; }
+}
+
+/* ----------------------------------------
+   PRINT
+   ---------------------------------------- */
+@media print {
+  body::before { display: none; }
+  .signup, .status-pill { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wordmark">Agricoli<span class="dot">.</span></div>
+  <div class="status-pill">Pre-Launch</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Dein KI-<em>Mentor</em><br>für die Oberstufe.</h1>
+    <p class="subhead">Eine integrierte Lern-Umgebung: Hefter, Lernplan, KI-Tutor — mit jeder Klausur klüger für dich. Im Aufbau. Public Launch September 2026.</p>
+
+    <div class="signup">
+      <label for="email" class="signup-label">Frühzugang sichern</label>
+      <form class="signup-form" id="signup-form" novalidate>
+        <input type="email" id="email" name="email" placeholder="deine@mail.de" required autocomplete="email">
+        <button type="submit">Auf die Warteliste</button>
+      </form>
+      <div class="signup-confirm" id="signup-confirm" role="status" aria-live="polite">
+        Danke. Wir melden uns, sobald es losgeht.
+      </div>
+    </div>
+
+    <div class="meta">
+      <span>Public Launch · September 2026</span>
+      <span>Solo-Founder · Chemnitz</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="left">
+    <span>© 2026 Agricoli</span>
+    <span>Impressum &amp; Datenschutz in Vorbereitung</span>
+  </div>
+  <div>
+    <a href="mailto:hallo@agricoli.de">hallo@agricoli.de</a>
+  </div>
+</footer>
+
+<script>
+/* ----------------------------------------
+   WAVE 1 — Pseudo-Capture
+   Speichert die Email NICHT. Zeigt nur Confirmation.
+   ERSETZEN in Wave 2 mit Beehiiv-Embed oder echtem Backend.
+   ---------------------------------------- */
+(function() {
+  const form = document.getElementById('signup-form');
+  const confirm = document.getElementById('signup-confirm');
+  const input = document.getElementById('email');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!email || !email.includes('@')) {
+      input.focus();
+      input.style.borderColor = '#B8410E';
+      setTimeout(() => { input.style.borderColor = ''; }, 1500);
+      return;
+    }
+    // Pseudo-Capture: nur UI-Feedback, kein Storage.
+    form.classList.add('hidden');
+    confirm.classList.add('visible');
+  });
+})();
+</script>
+
+</body>
+</html>
