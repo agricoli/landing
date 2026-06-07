@@ -1,0 +1,122 @@
+/* ============================================================
+   AGRICOLI DESIGN SYSTEM v1 — Foundation Tokens
+   Quelle: design-system-spec.md §4 (Single Source of Truth)
+   ============================================================ */
+
+:root {
+  /* §4.1 — TYPOGRAFIE */
+  --font-display: "Cabinet Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-body:    "Satoshi",         -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+  --text-display:    800 clamp(48px, 8.5vw, 112px) / 1.0 var(--font-display);
+  --text-section:    700 clamp(32px, 4.5vw, 52px)  / 1.1 var(--font-display);
+  --text-card-title: 500 26px / 1.2 var(--font-display);
+  --text-lead:       400 clamp(20px, 2.2vw, 26px)  / 1.4 var(--font-body);
+  --text-body-large: 400 19px / 1.6 var(--font-body);
+  --text-body:       400 17px / 1.6 var(--font-body);
+  --text-ui:         500 15px / 1.4 var(--font-body);
+  --text-microcopy:  400 13px / 1.5 var(--font-body);
+  --text-kicker:     500 12px / 1.4 var(--font-body);
+
+  --tracking-display:    -0.035em;
+  --tracking-section:    -0.025em;
+  --tracking-card-title: -0.015em;
+  --tracking-lead:       -0.005em;
+  --tracking-ui:          0.005em;
+  --tracking-kicker:      0.18em;
+
+  /* §4.2 — FARBE (Light Mode) */
+  --bg:           #FCFAF4;
+  --bg-inverse:   #1A1815;
+
+  --ink:          #1F1B16;
+  --ink-soft:     #574F46;
+  --ink-mute:     #7A6F5E;
+
+  --line:         #E4DCC6;
+  --line-strong:  #D0C7AC;
+
+  --accent:        #2950FF;   /* Framer-Blau · Buttons, Links */
+  --accent-hover:  #1F43E6;   /* Button-Hover, Active */
+  --accent-soft:   rgba(41, 80, 255, 0.10);  /* Focus-Halo (3px) */
+  --accent-mid:    rgba(41, 80, 255, 0.18);  /* Link-Underline */
+  --accent-ink:    #FCFAF4;            /* Text auf Akzent-Flächen */
+  --accent-light:  #93B4E0;            /* Akzent im inversen Block */
+
+  --inverse-text:       rgba(252, 247, 244, 0.78);
+  --inverse-text-mute:  rgba(252, 247, 244, 0.55);
+  --inverse-line:       rgba(252, 247, 244, 0.12);
+
+  /* §4.3 — SPACING */
+  --s-0: 0; --s-px: 1px; --s-0-5: 2px; --s-1: 4px; --s-2: 8px; --s-3: 12px;
+  --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px; --s-8: 40px; --s-9: 48px;
+  --s-10: 64px; --s-11: 80px; --s-12: 96px; --s-13: 128px; --s-14: 160px; --s-15: 200px;
+
+  --max-narrow: 760px;
+  --max-wide:   1080px;
+  --max-hero:   1140px;
+
+  --page-pad-x:        32px;
+  --page-pad-x-mobile: 20px;
+
+  /* §4.4 — RADIUS */
+  --r-0: 0; --r-1: 2px; --r-2: 3px; --r-3: 6px; --r-full: 9999px;
+
+  /* §4.5 — LAYER-LIFT */
+  --lift-1-border: 1px solid var(--line-strong);
+  --lift-1-shadow: none;
+  --lift-2-border: 1px solid var(--line);
+  --lift-2-shadow:
+    0 1px 2px rgba(31, 27, 22, 0.04),
+    0 12px 32px rgba(31, 27, 22, 0.07);
+  --lift-2-strong-shadow:
+    0 2px 4px rgba(31, 27, 22, 0.05),
+    0 24px 56px rgba(31, 27, 22, 0.09);
+
+  /* §4.6 — GRID / BREAKPOINTS */
+  --bp-sm: 640px;
+  --bp-md: 880px;
+  --bp-lg: 1200px;
+
+  /* §4.7 — MOTION */
+  --motion-instant: 0ms;
+  --motion-fast:    120ms;
+  --motion-base:    220ms;
+  --motion-slow:    400ms;
+  --motion-scroll:  var(--motion-slow);
+
+  --ease-out:    cubic-bezier(0.2, 0.6, 0.2, 1);
+  --ease-in:     cubic-bezier(0.5, 0, 0.75, 0.5);
+  --ease-in-out: cubic-bezier(0.5, 0, 0.2, 1);
+  --ease-linear: linear;
+}
+
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

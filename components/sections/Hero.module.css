@@ -1,0 +1,381 @@
+/* ============================================================
+   HERO — Rebuild der Framer-Section "Mehr als ein Tool. Ein Mentor."
+   Layer-Stack (unten → oben):
+     Basis-Gradient → Bücherwand(0.7) → Glows
+     → weiße Rück-Ebene (white.png, screen, leicht weich)   [.bg]
+     → Noise → Scrims                                        [.bg]
+     → Vordergrund-Linien L3/L4 (scharf, Tiefe)              [.foreground]
+     → Text/Form                                             [.content]
+   ============================================================ */
+
+.hero {
+  position: relative;
+  width: 100%;
+  --hero-h: clamp(640px, 90svh, 1000px); /* deterministische Hero-Höhe → speist Stage-cover */
+  min-height: var(--hero-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+  background: #161618;
+
+  /* Gesichts-Geometrie — in % der STAGE (= relativ zum Regal) → Gleichschritt */
+  --face-w: 125%;
+  --face-x: 54%;
+  --face-y: 64%;
+  --face-mask-x: 56%; /* Zentrum des Tiefen-Fades (≈ Gesicht) */
+  --face-mask-y: 40%;
+}
+
+/* ---------- Basis-Hintergrund ---------- */
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.baseGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #2a2a2c 0%, #161618 100%);
+}
+
+/* ---------- Stage ----------
+   Covert den Hero im Seitenverhältnis des Regals (2560:1707), zentriert:
+   width = max(Hero-Breite, Hero-Höhe × Regal-Aspect) → echtes "cover" ohne JS.
+   Regal, Glows und Gesicht liegen darin und skalieren im Gleichschritt;
+   ihre relative Lage/Größe zueinander bleibt über alle Breiten konstant. */
+.stage,
+.stageFg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, calc(var(--hero-h) * 2560 / 1707));
+  aspect-ratio: 2560 / 1707;
+  pointer-events: none;
+}
+
+.stage {
+  z-index: 0; /* Regal + L2 — unter den Overlays (werden an Rändern ausgefadet) */
+}
+
+/* Vordergrund-Linien: gleiche Stage-Geometrie, aber ÜBER den Overlays */
+.stageFg {
+  z-index: 2;
+}
+
+.bookwall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.65;
+}
+
+.glowBlue {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 80% at 20% 0%,
+    rgba(147, 197, 253, 0.22) 0%,
+    rgba(147, 197, 253, 0) 58%
+  );
+}
+
+.glowWarm {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    90% 70% at 82% 8%,
+    rgba(236, 159, 115, 0.08) 0%,
+    rgba(236, 159, 115, 0) 60%
+  );
+}
+
+/* weiße Rück-Ebene L2 — Position/Größe in % der Stage */
+.faceBack {
+  position: absolute;
+  top: var(--face-y);
+  left: var(--face-x);
+  width: var(--face-w);
+  max-width: none;
+  transform: translate(-50%, -50%);
+  opacity: 0.65;
+  filter: blur(1.5px); /* leicht weich → weiße Headline im Vordergrund bleibt lesbar */
+  pointer-events: none;
+}
+
+/* Vordergrund-Linien L3/L4 — gleiche Stage-Geometrie wie L2 → deckungsgleich */
+.fgWrap {
+  position: absolute;
+  top: var(--face-y);
+  left: var(--face-x);
+  width: var(--face-w);
+  aspect-ratio: 6370 / 6569;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.fgBack,
+.fgFront {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+
+/* Back-Kopie: weich + zart, NUR im kleinen Gesichts-Kern → dort verschmilzt es mit L2 */
+.fgBack {
+  opacity: 0.45;
+  filter: blur(3px);
+  -webkit-mask-image: radial-gradient(
+    64% 62% at var(--face-mask-x) var(--face-mask-y),
+    #000 0%,
+    #000 7%,
+    transparent 22%
+  );
+  mask-image: radial-gradient(
+    64% 62% at var(--face-mask-x) var(--face-mask-y),
+    #000 0%,
+    #000 7%,
+    transparent 22%
+  );
+}
+
+/* Front-Kopie: scharf + kräftig, über fast die ganze Fläche sichtbar;
+   blau verschwindet (→ volle L2-Stärke) erst im inneren Gesichts-Kern. */
+.fgFront {
+  opacity: 0.96;
+  filter: saturate(1.22);
+  -webkit-mask-image: radial-gradient(
+    64% 62% at var(--face-mask-x) var(--face-mask-y),
+    transparent 0%,
+    transparent 5%,
+    #000 20%
+  );
+  mask-image: radial-gradient(
+    64% 62% at var(--face-mask-x) var(--face-mask-y),
+    transparent 0%,
+    transparent 5%,
+    #000 20%
+  );
+}
+
+/* ---------- Overlays (über der Stage, Hero-relativ — skalieren NICHT mit) ---------- */
+
+.overlays {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scrimTop {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 200px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.scrimBottom {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 42%;
+  background: linear-gradient(180deg, rgba(22, 22, 24, 0) 0%, #161618 92%);
+}
+
+/* ---------- Nav ---------- */
+
+.nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--page-pad-x);
+}
+
+.logo {
+  height: 26px;
+  width: auto;
+}
+
+/* ---------- Inhalt ---------- */
+
+.content {
+  position: relative;
+  z-index: 3; /* über den Vordergrund-Linien (stageFg z2) → Text bleibt lesbar */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 88px var(--page-pad-x) 56px;
+  max-width: 680px;
+}
+
+.kicker {
+  margin: 0 0 22px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.headline {
+  margin: 0;
+  max-width: 9ch;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(48px, 8.5vw, 112px);
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.sub {
+  margin: 28px 0 0;
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(19px, 2.2vw, 26px);
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: rgba(240, 240, 240, 0.87);
+  text-wrap: balance;
+}
+
+/* ---------- Capture-Form ---------- */
+
+.form {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  width: min(456px, 100%);
+  height: 46px;
+  margin: 36px 0 0;
+}
+
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: 0.005em;
+  outline: none;
+  transition: border-color var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out);
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.input:focus-visible {
+  border-color: var(--accent-light);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.button {
+  flex: 0 0 auto;
+  height: 100%;
+  padding: 0 18px;
+  border: none;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--motion-base) var(--ease-out),
+    transform var(--motion-fast) var(--ease-out);
+}
+
+.button:hover {
+  background: var(--accent-hover);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.note {
+  margin: 14px 0 0;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+  .hero {
+    --hero-h: clamp(540px, 76svh, 600px); /* kompakter; muss ≥ Content bleiben → Stage covert */
+    justify-content: flex-start; /* Text nach oben statt vertikal zentriert */
+    /* Gesicht fürs Handy: eigene Stage-% (Regal-relativ) */
+    --face-w: 130%;
+    --face-x: 50%;
+    --face-y: 61%;
+  }
+  .content {
+    padding: 60px var(--page-pad-x) 40px; /* gestrafft → Section kürzer */
+  }
+  .kicker {
+    margin-bottom: 14px;
+  }
+  .sub {
+    margin-top: 16px;
+  }
+  .form {
+    margin-top: 24px;
+    flex-direction: column;
+    height: auto;
+  }
+  .input,
+  .button {
+    height: 46px;
+    width: 100%;
+  }
+}
+
+/* sehr schmale Phones: noch etwas kompakter */
+@media (max-width: 400px) {
+  .hero {
+    --hero-h: clamp(510px, 74svh, 560px);
+  }
+  .content {
+    padding: 54px var(--page-pad-x) 36px;
+  }
+}
